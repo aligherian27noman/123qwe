@@ -1,0 +1,16 @@
+name = "worker"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+
+[vars]
+MOODLE_URL = "https://m1.mofidlms.com"
+ALLOWED_DOMAIN = "mofidlms.com"
+MAX_IDLE_MINUTES = "180"
+
+[[durable_objects.bindings]]
+name = "BBB_SESSION"
+class_name = "BbbSession"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["BbbSession"]
